@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/header :: head('Hồ sơ cá nhân')"></head>
+<body class="bg-light">
+<div th:replace="layout/header :: navbar"></div>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h5 class="mb-0">Hồ Sơ Cá Nhân</h5>
+                </div>
+                <div class="card-body p-4">
+
+                    <div th:if="${param.success}" class="alert alert-success">
+                        Cập nhật thông tin thành công!
+                    </div>
+
+                    <form id="profileForm" th:action="@{/profile/update}" th:object="${user}" method="post">
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted">Tài khoản đăng nhập</label>
+                            <input type="text" th:field="*{username}" class="form-control text-muted" readonly style="background-color: #e9ecef;">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-primary">Họ và tên <span class="text-danger">*</span></label>
+                            <input type="text" th:field="*{fullName}" class="form-control editable-field" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-primary">Số điện thoại <span class="text-danger">*</span></label>
+                            <input type="tel" th:field="*{phone}" class="form-control editable-field" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-primary">Email</label>
+                            <input type="email" th:field="*{email}" class="form-control editable-field">
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <!-- SỬA NÚT BẤM: Ban đầu là màu xám (btn-secondary) và bị vô hiệu hóa (disabled) -->
+                            <button type="submit" id="saveBtn" class="btn btn-secondary fw-bold py-2" disabled>LƯU THAY ĐỔI</button>
+                            <a href="/" class="btn btn-outline-secondary">Quay lại trang chủ</a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const inputs = document.querySelectorAll('.editable-field');
+        const saveBtn = document.getElementById('saveBtn');
+
+        const originalValues = {};
+        inputs.forEach(input => {
+            originalValues[input.name] = input.value;
+        });
+
+        function checkChanges() {
+            let isChanged = false;
+            inputs.forEach(input => {
+                if (input.value !== originalValues[input.name]) {
+                    isChanged = true;
+                }
+            });
+
+            if (isChanged) {
+                saveBtn.disabled = false;
+                saveBtn.classList.remove('btn-secondary');
+                saveBtn.classList.add('btn-primary');
+            }
+            else {
+                saveBtn.disabled = true;
+                saveBtn.classList.remove('btn-primary');
+                saveBtn.classList.add('btn-secondary');
+            }
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', checkChanges);
+        });
+    });
+</script>
+
+</body>
+</html>

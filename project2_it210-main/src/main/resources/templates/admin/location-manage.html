@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/header :: head('Danh sách Tỉnh thành')"></head>
+<body>
+<div th:replace="layout/header :: navbar"></div>
+
+<div class="container">
+    <h2 class="mb-4 text-primary">Danh Sách Tỉnh Thành</h2>
+
+    <div class="table-responsive shadow-sm mt-3">
+        <table class="table table-bordered table-hover align-middle text-center">
+            <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Tên Tỉnh/Thành phố</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="loc : ${locations}">
+                <td th:text="${loc.id}"></td>
+                <td class="fw-bold text-success" th:text="${loc.name}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(locations)}">
+                <td colspan="2" class="text-muted py-3">Chưa có dữ liệu tỉnh thành.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

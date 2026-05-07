@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/header :: head('Quản lý Chuyến xe')"></head>
+<body>
+<div th:replace="layout/header :: navbar"></div>
+
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary mb-0">Danh Sách Chuyến Xe</h2>
+    <a href="/admin/trips/add" class="btn btn-primary fw-bold shadow-sm">+ Tạo Chuyến Mới</a>
+  </div>
+
+  <div class="table-responsive shadow-sm card border-0">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-primary text-white">
+      <tr class="text-center">
+        <th>ID</th>
+        <th>Tuyến đường (Điểm đi → Điểm đến)</th>
+        <th>Xe vận hành</th>
+        <th>Giờ khởi hành</th>
+        <th>Giá vé (VNĐ)</th>
+        <th>Hành động</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="trip : ${trips}" class="text-center">
+        <td th:text="${trip.id}"></td>
+        <td>
+          <span class="fw-bold text-primary" th:text="${trip.route.departure.name}"></span>
+          <i class="mx-2">→</i>
+          <span class="fw-bold text-danger" th:text="${trip.route.arrival.name}"></span>
+        </td>
+        <td>
+          <div class="fw-bold" th:text="${trip.bus.plateNumber}"></div>
+          <small class="text-muted" th:text="${trip.bus.busType}"></small>
+        </td>
+        <td>
+          <div class="fw-bold text-dark" th:text="${#temporals.format(trip.departureTime, 'HH:mm')}"></div>
+          <small th:text="${#temporals.format(trip.departureTime, 'dd/MM/yyyy')}"></small>
+        </td>
+        <td class="fw-bold text-success" th:text="${#numbers.formatDecimal(trip.price, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+        <td>
+          <a th:href="@{/admin/trips/delete/{id}(id=${trip.id})}"
+             class="btn btn-outline-danger btn-sm"
+             onclick="return confirm('Xóa chuyến xe sẽ xóa toàn bộ danh sách ghế liên quan. Bạn chắc chắn chứ?');">
+            Xóa
+          </a>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(trips)}">
+        <td colspan="6" class="text-muted py-4">Chưa có chuyến xe nào được tạo.</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/header :: head('Khai báo xe mới')"></head>
+<body class="bg-light">
+<div th:replace="layout/header :: navbar"></div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Khai Báo Thông Tin Xe</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/admin/buses/save}" th:object="${bus}" method="post">
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Biển số xe <span class="text-danger">*</span></label>
+                            <input type="text" th:field="*{plateNumber}" class="form-control" placeholder="VD: 29B-123.45">
+                            <small class="text-danger fst-italic" th:if="${#fields.hasErrors('plateNumber')}" th:errors="*{plateNumber}"></small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Loại xe <span class="text-danger">*</span></label>
+                            <select th:field="*{busType}" class="form-select">
+                                <option value="Ghế ngồi">Xe Ghế ngồi</option>
+                                <option value="Giường nằm">Xe Giường nằm</option>
+                            </select>
+                            <small class="text-danger fst-italic" th:if="${#fields.hasErrors('busType')}" th:errors="*{busType}"></small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tổng số ghế <span class="text-danger">*</span></label>
+                            <select th:field="*{totalSeats}" class="form-select">
+                                <option value="16">16 chỗ</option>
+                                <option value="29">29 chỗ</option>
+                                <option value="34">34 chỗ</option>
+                                <option value="40">40 chỗ</option>
+                                <option value="45">45 chỗ</option>
+                            </select>
+                            <small class="text-danger fst-italic" th:if="${#fields.hasErrors('totalSeats')}" th:errors="*{totalSeats}"></small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tên tài xế <span class="text-danger">*</span></label>
+                            <input type="text" th:field="*{driverName}" class="form-control" placeholder="VD: Nguyễn Văn A">
+                            <small class="text-danger fst-italic" th:if="${#fields.hasErrors('driverName')}" th:errors="*{driverName}"></small>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success fw-bold">Lưu Dữ Liệu</button>
+                            <a href="/admin/buses" class="btn btn-outline-secondary">Hủy bỏ / Quay lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

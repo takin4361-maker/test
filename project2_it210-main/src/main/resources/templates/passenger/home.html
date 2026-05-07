@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/header :: head('Trang Chủ - Bus Ticket Pro')"></head>
+<body class="bg-light">
+
+<div th:replace="layout/header :: navbar"></div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 text-center">
+            <h1 class="text-primary fw-bold mb-3">Chào Mừng Đến Với Bus Ticket Pro</h1>
+            <p class="lead text-muted mb-5">Hệ thống đặt vé xe khách liên tỉnh nhanh chóng, tiện lợi và an toàn.</p>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0">🔍 Tra Cứu Chuyến Xe</h5>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form action="#" method="get" class="row g-3 justify-content-center">
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold text-primary">Điểm đi</label>
+                            <select class="form-select">
+                                <option value="">Chọn điểm đi...</option>
+                                <option value="1">Hà Nội</option>
+                                <option value="2">Hải Phòng</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold text-primary">Điểm đến</label>
+                            <select class="form-select">
+                                <option value="">Chọn điểm đến...</option>
+                                <option value="2">Hải Phòng</option>
+                                <option value="3">Nam Định</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold text-primary">Ngày đi</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="button" class="btn btn-primary btn-lg px-5 fw-bold shadow-sm">
+                                TÌM CHUYẾN NGAY
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

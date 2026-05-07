@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/header :: head('Quản lý xe khách')"></head>
+<body>
+<div th:replace="layout/header :: navbar"></div>
+
+<div class="container">
+    <h2 class="mb-4 text-primary">Danh Sách Xe Khách</h2>
+
+    <a href="/admin/buses/add" class="btn btn-primary mb-3 shadow-sm">+ Thêm Xe Mới</a>
+
+    <div class="table-responsive shadow-sm">
+        <table class="table table-bordered table-hover align-middle text-center">
+            <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Biển số</th>
+                <th>Loại xe</th>
+                <th>Tổng ghế</th>
+                <th>Tài xế</th>
+                <th>Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="bus : ${buses}">
+                <td th:text="${bus.id}"></td>
+                <td class="fw-bold" th:text="${bus.plateNumber}"></td>
+                <td th:text="${bus.busType}"></td>
+                <td th:text="${bus.totalSeats}"></td>
+                <td th:text="${bus.driverName}"></td>
+                <td>
+                    <a th:href="@{/admin/buses/edit/{id}(id=${bus.id})}"
+                       class="btn btn-warning btn-sm text-dark fw-bold shadow-sm">Sửa</a>
+                    <a th:href="@{/admin/buses/delete/{id}(id=${bus.id})}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa chiếc xe này không?');">Xóa</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(buses)}">
+                <td colspan="6" class="text-muted py-3">Hệ thống chưa có dữ liệu xe nào.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

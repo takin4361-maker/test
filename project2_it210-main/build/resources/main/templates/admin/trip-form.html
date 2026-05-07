@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/header :: head('Tạo Chuyến xe mới')"></head>
+<body class="bg-light">
+<div th:replace="layout/header :: navbar"></div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0 text-center">Thiết Lập Chuyến Xe & Tự Động Sinh Ghế</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/admin/trips/save}" th:object="${trip}" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-primary">Tuyến đường vận hành <span class="text-danger">*</span></label>
+                            <select th:field="*{route.id}" class="form-select">
+                                <option value="">-- Chọn tuyến đường --</option>
+                                <option th:each="r : ${routes}" th:value="${r.id}" th:text="${r.departure.name} + ' → ' + ${r.arrival.name}"></option>
+                            </select>
+                            <small class="text-danger fst-italic" th:if="${#fields.hasErrors('route')}" th:errors="*{route}"></small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-primary">Xe khách điều động <span class="text-danger">*</span></label>
+                            <select th:field="*{bus.id}" class="form-select">
+                                <option value="">-- Chọn xe --</option>
+                                <option th:each="b : ${buses}" th:value="${b.id}" th:text="${b.plateNumber} + ' - ' + ${b.busType}"></option>
+                            </select>
+                            <small class="text-danger fst-italic" th:if="${#fields.hasErrors('bus')}" th:errors="*{bus}"></small>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-primary">Giờ khởi hành <span class="text-danger">*</span></label>
+                                <input type="datetime-local" th:field="*{departureTime}" class="form-control">
+                                <small class="text-danger fst-italic" th:if="${#fields.hasErrors('departureTime')}" th:errors="*{departureTime}"></small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-primary">Giá vé (VNĐ) <span class="text-danger">*</span></label>
+                                <input type="number" th:field="*{price}" class="form-control" placeholder="VD: 150000">
+                                <small class="text-danger fst-italic" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></small>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold shadow-sm">LƯU & KHỞI TẠO CHUYẾN</button>
+                            <a href="/admin/trips" class="btn btn-outline-secondary">Hủy bỏ / Quay lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
